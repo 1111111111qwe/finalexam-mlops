@@ -1,0 +1,44 @@
+name: final exam 
+on:
+  push:
+    branches: [main]
+jobs:
+  validation:
+  runs-on: ubuntu-latest
+  -name: checkouts
+    run: action/ checkouts@V4
+   -name: install
+    uses: puthon/setups@v4
+    with: 
+      puthon-version:'3.10'
+    -name: requirements
+     run: pip install r- requi.txt flake8
+     with:
+       flak8.
+
+  training:
+  
+    needs: validation
+    runs-on: ubuntu-latest
+    -name: checkouts
+     run: action/ checkouts@V4
+
+    -name: train
+     uses: python app.py
+     
+     
+    if: contains(event.head.commit.message,['train'])
+    
+  evaluation:
+    needs: training
+    runs-on: ubuntu-latest
+
+    -name: eval
+     uses: python eval.py
+
+    if: failure()
+      
+      save: logs/
+    
+    
+    
