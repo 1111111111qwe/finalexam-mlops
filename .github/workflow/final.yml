@@ -1,13 +1,13 @@
 name: final exam 
 on:
-  push:
-    branches: [main]
+  push: # on every push 
+    branches: [main] 
 jobs:
-  validation:
+  validation: # validation job
   runs-on: ubuntu-latest
   -name: checkouts
     run: action/ checkouts@V4
-   -name: install
+   -name: install  
     uses: puthon/setups@v4
     with: 
       puthon-version:'3.10'
@@ -18,25 +18,25 @@ jobs:
 
   training:
   
-    needs: validation
+    needs: validation # the the validation pass
     runs-on: ubuntu-latest
     -name: checkouts
      run: action/ checkouts@V4
 
     -name: train
-     uses: python app.py
+     uses: python app.py # training after all req
      
      
-    if: contains(event.head.commit.message,['train'])
+    if: contains(event.head.commit.message,['train']) # commit message with train 
     
   evaluation:
-    needs: training
+    needs: training # by defult it must need the treaining 
     runs-on: ubuntu-latest
 
     -name: eval
-     uses: python eval.py
+     uses: python eval.py #assume we have this file 
 
-    if: failure()
+    if: failure() #if there is any failiure save in logs 
       
       save: logs/
     
